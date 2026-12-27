@@ -1,0 +1,5 @@
+scenario,fields in alert,highest field PSI,score PSI,approved
+no change,none,0.006,0.001,0.645
+incomes 30% lower,AMT_INCOME_TOTAL,0.813,0.003,0.634
+external score 3 stops arriving,EXT_SOURCE_3,6.65,0.019,0.674
+"younger applicants (20 years less, minimum 21)",DAYS_BIRTH,3.3,0.006,0.67

@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: sudo apt-get update && sudo apt-get install -y libgomp1
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      # the model in artifacts/ is committed, so the tests need no raw data
+      - run: pytest -q
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: demo/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y libgomp1
+      # the demo has its own pinned packages, so it is tested in its own environment
+      - run: pip install -r demo/requirements.txt pytest==8.3.3
+      - run: pytest -q demo

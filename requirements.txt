@@ -1,0 +1,5 @@
+# everything needed to run the notebook, the API and the tests
+-r requirements-dev.txt
+scikit-learn==1.5.2
+ipykernel==6.29.5
+mlflow==2.16.2

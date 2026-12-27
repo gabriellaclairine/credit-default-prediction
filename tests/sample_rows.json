@@ -1,0 +1,65 @@
+[
+ {
+  "features": {
+   "AMT_INCOME_TOTAL": 150000,
+   "AMT_CREDIT": 500000,
+   "AMT_ANNUITY": 25000,
+   "DAYS_BIRTH": -12800,
+   "DAYS_EMPLOYED": -1500,
+   "NAME_INCOME_TYPE": "Working",
+   "NAME_EDUCATION_TYPE": "Higher education",
+   "EXT_SOURCE_2": 0.6,
+   "EXT_SOURCE_3": 0.5
+  },
+  "expected_score": 0.0485
+ },
+ {
+  "features": {
+   "AMT_INCOME_TOTAL": 90000,
+   "AMT_CREDIT": 700000,
+   "AMT_ANNUITY": 35000,
+   "DAYS_BIRTH": -9000,
+   "DAYS_EMPLOYED": -200,
+   "NAME_INCOME_TYPE": "Working",
+   "NAME_EDUCATION_TYPE": "Secondary / secondary special",
+   "EXT_SOURCE_2": 0.2,
+   "EXT_SOURCE_3": 0.15
+  },
+  "expected_score": 0.2961
+ },
+ {
+  "features": {
+   "AMT_INCOME_TOTAL": 120000,
+   "AMT_CREDIT": 300000,
+   "AMT_ANNUITY": 15000,
+   "DAYS_BIRTH": -22000,
+   "DAYS_EMPLOYED": 365243,
+   "NAME_INCOME_TYPE": "Pensioner",
+   "NAME_CONTRACT_TYPE": "Cash loans",
+   "EXT_SOURCE_2": 0.7,
+   "EXT_SOURCE_3": 0.65
+  },
+  "expected_score": 0.0332
+ },
+ {
+  "features": {
+   "AMT_INCOME_TOTAL": 200000,
+   "AMT_CREDIT": 400000,
+   "AMT_ANNUITY": 20000,
+   "DAYS_BIRTH": -11000,
+   "DAYS_EMPLOYED": -900,
+   "NAME_INCOME_TYPE": "Commercial associate",
+   "FLAG_OWN_CAR": "Y",
+   "EXT_SOURCE_1": 0.4,
+   "EXT_SOURCE_2": 0.4
+  },
+  "expected_score": 0.077
+ },
+ {
+  "features": {
+   "AMT_INCOME_TOTAL": 0,
+   "AMT_CREDIT": 250000
+  },
+  "expected_score": 0.0242
+ }
+]
