@@ -2,6 +2,8 @@
 
 A loan-default model on ~300k public loan applications (LightGBM, test AUC 0.77) with calibrated probabilities and an **approve / manual review / reject** rule using two adjustable thresholds. The model is served through a Dockerized FastAPI app, with experiments tracked in MLflow, a data drift check, a Streamlit demo, tests and CI (GitHub Actions).
 
+**Live demo:** https://gabriella-credit-default.streamlit.app
+
 **Data:** Home Credit Default Risk (Kaggle), `application_train.csv`: 307,511 applications, 8.07% defaulted. Not committed; download it into `data/raw/`.
 
 ## The model: `credit_default.ipynb`
