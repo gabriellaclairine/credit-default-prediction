@@ -15,6 +15,26 @@ Load data, build features, train one LightGBM model, check calibration, choose t
 | Rule (t1 = 0.075, t2 = 0.145, review capped at 20%) | approve 65.2% (3.6% default), review 19.8% (10.6%), reject 14.9% (24.4%) |
 | Cost vs a single threshold | 0.444 vs 0.522 per applicant, 15% lower. The costs (L=10, M=1, R=0.5) are **assumptions** |
 
+## End-to-end analysis: `analysis/credit_default_end_to_end.ipynb`
+
+A second, longer study of the same problem: data understanding, data quality, EDA, preprocessing choices tested by score, feature engineering added group by group (including five credit history tables) and a model comparison. It was run on Kaggle, where the full competition data is attached. All scores below are 3-fold cross-validation AUC on the 80% development part, unless marked as test.
+
+| Step (LightGBM) | AUC |
+|---|---|
+| Cleaned application columns | 0.754 |
+| + affordability ratios | 0.762 |
+| + external score summaries | 0.762 (no gain) |
+| + credit bureau history | 0.767 |
+| + previous applications | 0.770 |
+| + repayment behaviour | 0.773 |
+| + card and POS balances | 0.777 |
+
+- On the test set the final LightGBM reaches **AUC 0.782** (PR AUC 0.279, random 0.081). The safest tenth of applicants defaults 1.0%, the riskiest 30.0%.
+- Missing values carry information: with no credit bureau enquiry data the default rate is 10.3% against 7.7%.
+- Features mattered more than the library: XGBoost scores 0.776, level with LightGBM.
+- The served model, API and demo do **not** use the history features. They still run the application-only model (test AUC 0.7675), because a new applicant's history cannot be typed into a form.
+- The test split is the same one the first notebook used, so it is not completely untouched.
+
 ## Experiments: `experiments.py`
 
 15 runs, each with the same 3-fold cross-validation on the 80% development data, logged to MLflow. The test set is not used. Full table: `reports/experiments.csv`.
@@ -50,6 +70,7 @@ The model score barely moves in any of them, so watching only the score would mi
 ## Files
 
 - `credit_default.ipynb`: training, calibration, thresholds and fairness checks, saved with outputs
+- `analysis/`: the end-to-end notebook with outputs, and the score of every step (`steps.csv`)
 - `experiments.py`, `monitor.py`, `src/drift.py`: experiments and drift check
 - `demo/`: Streamlit demo, with its own requirements
 - `src/credit.py`: feature function and decision rule, shared by the notebook and the API
